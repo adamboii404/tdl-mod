@@ -1,12 +1,14 @@
 name: Build Survival Farming DLL
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: survival-farming-build
+  cancel-in-progress: true
 
 jobs:
   build:
