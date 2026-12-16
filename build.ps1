@@ -9,11 +9,13 @@ $ReferenceDir = Join-Path $Root ".build-references"
 $Project = Join-Path $Root "src\SurvivalFarming.csproj"
 
 function Find-TLD {
+    $programFilesX86 = [Environment]::GetFolderPath("ProgramFilesX86")
+    $programFiles = [Environment]::GetFolderPath("ProgramFiles")
     $paths = @(
-        "$env:ProgramFiles(x86)\Steam\steamapps\common\The Long Dark",
-        "$env:ProgramFiles\Steam\steamapps\common\The Long Dark",
-        "$env:ProgramFiles(x86)\Steam\steamapps\common\TheLongDark",
-        "$env:ProgramFiles\Steam\steamapps\common\TheLongDark"
+        (Join-Path $programFilesX86 "Steam\steamapps\common\The Long Dark"),
+        (Join-Path $programFiles "Steam\steamapps\common\The Long Dark"),
+        (Join-Path $programFilesX86 "Steam\steamapps\common\TheLongDark"),
+        (Join-Path $programFiles "Steam\steamapps\common\TheLongDark")
     )
     foreach ($p in $paths) {
         if ((Test-Path (Join-Path $p "MelonLoader")) -and
