@@ -47,8 +47,8 @@ namespace SurvivalFarming
                 Directory.CreateDirectory(_dataDir);
                 _savePath = Path.Combine(_dataDir, "garden.json");
                 LoadState();
-                LoadSelectedPlant();
                 LoadPlantableItems();
+                LoadSelectedPlant();
                 _scene = SceneManager.GetActiveScene().name;
                 RebuildBeds();
                 _ready = true;
