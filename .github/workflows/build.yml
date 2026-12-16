@@ -1,0 +1,51 @@
+name: Build Survival Farming DLL
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Requires a Windows self-hosted runner installed on the same PC as TLD 2.52.
+    # The game and MelonLoader assemblies are local build inputs and are not distributed.
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify build tools and run growth tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $sdks = dotnet --list-sdks
+          $sdks
+          if (-not ($sdks -match '^6\.')) {
+            throw '.NET 6 SDK not found. Install .NET 6 SDK on the runner PC.'
+          }
+          if (Get-Command python -ErrorAction SilentlyContinue) {
+            python .\tests\test_growth.py
+          } else {
+            Write-Host 'Python is unavailable; skipping the standalone growth tests.'
+          }
+
+      - name: Build DLL from local TLD and MelonLoader references
+        shell: pwsh
+        env:
+          TLD_GAME_DIR: ${{ vars.TLD_GAME_DIR }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          .\build.ps1 -BuildOnly
+
+      - name: Publish compiled DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: SurvivalFarming-DLL
+          path: src/bin/Release/net6.0/SurvivalFarming.dll
+          if-no-files-found: error
+          retention-days: 14
