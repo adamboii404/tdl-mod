@@ -48,6 +48,7 @@ namespace SurvivalFarming
                 _savePath = Path.Combine(_dataDir, "garden.json");
                 LoadState();
                 LoadSelectedPlant();
+                LoadPlantableItems();
                 _scene = SceneManager.GetActiveScene().name;
                 RebuildBeds();
                 _ready = true;
@@ -446,6 +447,22 @@ namespace SurvivalFarming
             try { if (File.Exists(path)) _selected = JsonSerializer.Deserialize<PlantSettings>(File.ReadAllText(path))?.Selected ?? _selected; }
             catch { }
             if (!_plantables.Contains(_selected)) _selected = _plantables[0];
+        }
+
+        private void LoadPlantableItems()
+        {
+            string path = Path.Combine(_dataDir, "plantable-items.txt");
+            try
+            {
+                if (!File.Exists(path)) File.WriteAllLines(path, _plantables);
+                foreach (string line in File.ReadAllLines(path))
+                {
+                    string id = line.Trim();
+                    if (String.IsNullOrWhiteSpace(id) || id.StartsWith("#")) continue;
+                    if (!_plantables.Contains(id, StringComparer.OrdinalIgnoreCase)) _plantables.Add(id);
+                }
+            }
+            catch (Exception ex) { MelonLogger.Warning("Plantable item list could not be loaded: " + ex.Message); }
         }
 
         private void SaveSelectedPlant()
