@@ -51,7 +51,7 @@ The workflow at `.github/workflows/build.yml` intentionally uses a self-hosted W
 4. Install the **.NET 6 SDK** on that PC.
 5. Configure the runner to run as a service or keep its runner console open. Confirm that GitHub shows the runner as **Idle/Online**.
 6. If the Steam library is not in the default location, add a repository Actions variable named `TLD_GAME_DIR` containing the full game folder path.
-7. Push a commit or open **Actions → Build Survival Farming DLL → Run workflow**.
+7. Open **Actions → Build Survival Farming DLL → Run workflow**. The workflow is manually triggered to avoid repeated builds while the self-hosted runner is offline.
 
 A successful run publishes an artifact named `SurvivalFarming-DLL`. Download the artifact and place `SurvivalFarming.dll` in the game's `Mods` folder if you built with `-BuildOnly`.
 
