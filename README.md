@@ -12,7 +12,7 @@ A MelonLoader mod project for the Steam/Windows version of The Long Dark 2.52.
 - Re-water before the 24-hour period expires. A crop needs **48 watered in-game hours** to mature.
 - Right-click a mature crop to harvest **3 potatoes**.
 
-The current supported plant list is in `src/SurvivalFarmingMod.cs` (carrots, potatoes, cattail stalks, rose hips, reishi mushrooms, birch bark, prepared burdock, and old man's beard dressing). The harvested output is always potatoes, as requested.
+The default plant list includes carrots, potatoes, cattail stalks, rose hips, reishi mushrooms, birch bark, prepared burdock, and old man's beard dressing. On first launch, the mod creates `MelonLoader/UserData/SurvivalFarming/plantable-items.txt`. Add any other valid in-game plant-based gear IDs there, one ID per line, then restart the game. The harvested output is always potatoes, as requested.
 
 A small HUD shows carried soil, selected plant, bed count, and crop status. Bed and crop data are saved under MelonLoader's user data directory in `SurvivalFarming/garden.json`.
 
