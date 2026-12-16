@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Verify build tools and run growth tests
-        shell: pwsh
+        shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
           $sdks = dotnet --list-sdks
@@ -37,7 +37,7 @@ jobs:
           }
 
       - name: Build DLL from local TLD and MelonLoader references
-        shell: pwsh
+        shell: powershell
         env:
           TLD_GAME_DIR: ${{ vars.TLD_GAME_DIR }}
         run: |
